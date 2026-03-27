@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500&family=Playfair+Display:wght@700;900&display=swap');
+
+:root {
+  /* THE IMPERIAL COLOR SYSTEM (Non-Negotiable) */
+  --imperial-navy: #0D0D5C;     /* Primary background, hero section */
+  --royal-navy: #1A1A7E;        /* Secondary surfaces, cards */
+  --midnight-navy: #08083A;     /* Deep sections, footer */
+  --burnished-gold: #C9A84C;    /* Primary accent, CTAs, borders */
+  --bright-gold: #E8C46A;       /* Hover states, highlights */
+  --pale-gold: #F5E6B8;         /* Body text on dark backgrounds */
+  --white: #FFFFFF;             /* Headings, high-contrast text */
+
+  /* TYPOGRAPHY HIERARCHY */
+  --font-display: 'Playfair Display', serif;      /* Bold, tracked, ALL CAPS */
+  --font-section: 'Cormorant Garamond', serif;    /* Italic, script-like */
+  --font-body: 'Inter', sans-serif;               /* Legible UI text */
+}
+
+/* =========================================
+   GLOBAL RESET & FOUNDATION
+========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  /* The website lives in the dark. */
+  background-color: var(--imperial-navy);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.75;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Majestic Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--midnight-navy);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--burnished-gold);
+  border-radius: 3px;
+}
+
+/* =========================================
+   TYPOGRAPHY CLASSES
+========================================= */
+.text-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--white);
+  /* Default tight tracking for Playfair headings */
+  letter-spacing: 0.05em;
+}
+
+.text-section {
+  font-family: var(--font-section);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--white);
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--pale-gold);
+  letter-spacing: 0.02em;
+}
+
+.text-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.75rem; /* ~12px */
+}
+
+/* =========================================
+   UTILITIES
+========================================= */
+.bg-imperial { background-color: var(--imperial-navy); }
+.bg-royal { background-color: var(--royal-navy); }
+.bg-midnight { background-color: var(--midnight-navy); }
+
+.text-gold { color: var(--burnished-gold); }
+.text-bright-gold { color: var(--bright-gold); }
+
+/* =========================================
+   INTERACTION CLASSES
+========================================= */
+/* Gold Glow Animation for Buttons/Hover */
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(201, 168, 76, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0); }
+}
+
+.btn-solid-gold {
+  background-color: var(--burnished-gold);
+  color: var(--midnight-navy);
+  border: 1px solid var(--burnished-gold);
+  padding: 0.75rem 2rem;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-solid-gold:hover {
+  background-color: var(--bright-gold);
+  border-color: var(--bright-gold);
+  transform: scale(1.02);
+  box-shadow: 0 0 15px rgba(232, 196, 106, 0.3);
+}
+
+.btn-outline-gold {
+  background-color: transparent;
+  color: var(--burnished-gold);
+  border: 1px solid var(--burnished-gold);
+  padding: 0.75rem 2rem;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-outline-gold:hover {
+  color: var(--midnight-navy);
+  background-color: var(--bright-gold);
+  border-color: var(--bright-gold);
+  transform: scale(1.02);
+}
+
+/* The continuous pulse glow for completely idle main CTA */
+.pulse-idle {
+  animation: pulseGlow 3s infinite;
+}
+
+/* =========================================
+   LAYOUT GRIDS (12-COLUMN ARCHITECTURE)
+========================================= */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-padding {
+  padding: 120px 0;
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+  .section-padding { padding: 64px 0; }
+}
+
+/* Used for Masonry / Committee Cards */
+.card-hover-shimmer {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card-hover-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(
+    to right, 
+    transparent, 
+    rgba(232, 196, 106, 0.1), 
+    transparent
+  );
+  transform: skewX(-45deg);
+  opacity: 0;
+  transition: left 0s 0.6s, opacity 0.3s ease;
+}
+
+.card-hover-shimmer:hover {
+  transform: translateY(-4px);
+  border-color: var(--bright-gold) !important;
+  box-shadow: 0 0 24px rgba(201, 168, 76, 0.3);
+}
+
+.card-hover-shimmer:hover::after {
+  left: 200%;
+  opacity: 1;
+  transition: left 0.6s ease-in-out, opacity 0.1s ease;
+}
